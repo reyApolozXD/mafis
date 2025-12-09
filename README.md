@@ -14,3 +14,21 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+# reglas para gestionar nuestro proyecto con git y githum
+
+nunac tomes cambion con main, main es la version sagrada principal y la que esta en produccion 
+
+# El siclo de vida profeciconal (the workflow)
+
+cacda vex que vayas a hacer algo (arreglar un boton un bug, cambiar un color) sigue estos pasos
+
+1. paso Sincronizar (Start Fresh)
+antes de empesar, asegurate de estar en main y tener todo lo ultimo
+2. crear una rama (branching)
+crear una copia temporal del codigo par trabajar seguro si rompes algo no pasa nada 
+
+nomenclatura profecional
+git checkout -b feature/nombre-nueva-funcionalidad(para cosas nuevas) crea una nueva rama y se mueve a esa rama 
+fix/nombre-del-error(para arreglar bug o fallos o para arreglar algo)
+rafactor/nombre-del-cambio(limpieza de codigo) 

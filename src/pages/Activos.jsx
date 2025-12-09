@@ -2,11 +2,13 @@ import React from "react";
 import "../estilos/baseDatos.css";
 import { useEffect,useState } from "react";
 import {useNavigate } from "react-router-dom";
+import useActivos from "../hooks/useActivos";
 export default function Activos(){
-    const [datos, setDatos] = useState([]);
+    const [datos, error, cargando] = useActivos();
     const navigate = useNavigate();
     const [mostrarForm, setMostrarForm] = useState(false);
     const [form, setForm] = useState({
+        id: null,
         nombreActivo: "",
         tipo: "",
         ubicacion: "",
@@ -14,12 +16,46 @@ export default function Activos(){
 
     })
 
-    useEffect(() => {
-        fetch("http://localhost:5000/activos") //que nospermite conectarnos a la api o flask 
-        .then((res) => res.json()) // convertimos los datos a json 
-        .then((data) => setDatos(data)); // llenamos la variable de datos y la pasamos a setdatos
-    }, []);
-    const crear = async () => {
+    const nuevo = () => {
+        setForm({id: null,
+        nombreActivo: "",tipo: "",ubicacion: "", estado: "activo"});
+        setMostrarForm(true);
+    }
+
+
+    const editar = (activos) => {
+        setForm({...Activos})
+        setMostrarForm(true)
+    }
+
+    const guardar = async () => {
+        if(!form.nombreActivo || !form.tipo || !form.ubicacion) return alert("completa los cambios")
+        const url = form.id ? `http://localhost:5000/activos${form.id}`: "http://localhost:5000/activos"
+        const method = form.id ? 'PUT' : 'POST';
+        const res = await fetch(url, {
+            method,
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(form),
+        });
+        if(!res.ok) return alert("error al guardar");
+        const nueva = await fetch("http://localhost:5000/activos") .then((r) => r.json())
+        setDatos(nueva);
+        setMostrarForm(false);
+
+    }
+    // Eliminar
+
+    const borrar = async (id) => {
+        if(!window.confirm("comfirmar eliminar este activo")) return;
+        const res = await fetch(`http://localhost:5000/activos${id}`,{
+            method: "DELETE",
+            
+        })
+
+    }   
+
+
+/*     const crear = async () => {
         if (!form.nombreActivo.trim() || !form.tipo.trim() || !form.ubicacion.trim())
             return alert("completa los campos");
             const res = await fetch("http://localhost:5000/activos",{
@@ -33,7 +69,16 @@ export default function Activos(){
             setForm({nombreActivo: "", tipo: "", ubicacion: "", estado: "activo"});
             setMostrarForm(false)
             
-        }
+        } */
+
+    if (error){
+        return <h2>oh, ay un error</h2>
+    }
+
+    if (cargando){
+        <h1>cargando</h1>
+
+    }
     // fetch es la funcion nativa del navegador para hacerse peticiones http y traer o recibir datos de un servidor: que haces:
     // 1 debuelve un promise 2: por defecto hace un get pero puedes cambiar metodos, header, body etc. 3: la respuesta la tienes que convertir a formato json, text, blob
     // 4: se gestiona con .then .catch . await 
